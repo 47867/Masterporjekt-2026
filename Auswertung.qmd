@@ -388,6 +388,55 @@ cronbach_beduerfnis_reduziert <- psych::alpha(
 cronbach_beduerfnis_reduziert
 ```
 
+Berechne McDonald's Omega:
+
+```{r}
+omega_habit <- psych::omega(
+  select(
+    merged_dataset,
+    starts_with(
+      "f6_habit"
+    )
+  ),
+  nfactors = 1
+)
+
+omega_beduerfnis <- psych::omega(
+  select(
+    merged_dataset,
+    starts_with(
+      "f7_beduerfnis"
+    )
+  ),
+  nfactors = 1
+)
+
+omega_habit$omega.tot
+omega_beduerfnis$omega.tot
+
+
+```
+
+Berechne Omega zusätzlich für bedürfnisorientierte Nutzung ohne Unterhaltung:
+
+```{r}
+omega_beduerfnis_reduziert <- psych::omega(
+  select(
+    merged_dataset,
+    all_of(
+      c(
+        "f7_beduerfnis_information",
+        "f7_beduerfnis_sozial",
+        "f7_beduerfnis_selbstausdruck"
+      )
+    )
+  ),
+  nfactors = 1
+)
+
+omega_beduerfnis_reduziert$omega.tot
+```
+
 ## Auswertung
 
 ### Sozio
@@ -403,6 +452,20 @@ merged_socio <- merged_dataset %>%
   distinct(personalParticipantCode, .keep_all = TRUE)
 
 psych::describe(merged_socio)
+```
+
+```{r}
+#relative Häufigkeit Geschlecht
+merged_socio %>%
+  count(s2_geschlecht) %>%
+  mutate(proportion = n / sum(n),
+         percent = proportion * 100)
+
+#relative Häufigkeit Bildung
+merged_socio %>%
+  count(s3_bildung) %>%
+  mutate(proportion = n / sum(n),
+         percent = proportion * 100)
 ```
 
 ```{r}
