@@ -472,7 +472,11 @@ merged_socio %>%
 #Dichteverteilung für Alter
 ggplot(merged_socio, aes(x = s1_alter)) +
   geom_density(fill = "lightblue", alpha = 0.5) +
+  xlab("Alter in Jahren") +
+  ylab("Dichte (normalisiert)") +
   theme_minimal()
+
+ggsave("Verteilung_Alter.png")
 
 ```
 
