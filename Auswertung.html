@@ -170,10 +170,10 @@ R: 4.5.3</p>
 <p>Lese Dateien:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#lese datensatz</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>socio_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Soziodemographie/24_Juni_2026/"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>vormittag_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Vormittag/24_Juni_2026/"</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>nachmittag_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Nachmittag/24_Juni_2026/"</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>abend_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Abend/24_Juni_2026/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>socio_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Soziodemographie/1_Juli_2026/"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>vormittag_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Vormittag/1_Juli_2026/"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>nachmittag_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Nachmittag/1_Juli_2026/"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>abend_raw <span class="ot">&lt;-</span> <span class="fu">read_appkit_survey</span>(<span class="st">"Abend/1_Juli_2026/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Um später die Reihenfolge der einzelnen Befragungen eindeutig bestimmen zu können, berechnen wir eine <code>reihenfolge_id</code>. Diese ID wird anhand der Abbildung <em>f</em> beschrieben, die ein <em>x</em> und ein <em>a</em> innerhalb der natürlichen Zahlen abbildet. Dabei ist <em>x</em> der Tag und <em>a</em> die Tageszeit.</p>
 <p><span class="math display">\[f: \mathbb{N} \to \mathbb{N}, x, a \mapsto (x - 1) \times 3 + a \forall x \in [1;7] \land a \in [1;3]\]</span></p>
@@ -457,39 +457,39 @@ To do this, run the function again with the 'check.keys=TRUE' option</code></pre
 Reliability analysis   
 Call: psych::alpha(x = select(merged_dataset, starts_with("f6_habit")))
 
-  raw_alpha std.alpha G6(smc) average_r S/N  ase mean  sd median_r
-      0.66      0.66    0.62      0.33 1.9 0.03  4.2 1.3     0.32
+  raw_alpha std.alpha G6(smc) average_r S/N   ase mean  sd median_r
+      0.65      0.65    0.61      0.32 1.9 0.028  4.2 1.3     0.31
 
     95% confidence boundaries 
          lower alpha upper
-Feldt      0.6  0.66  0.72
-Duhachek   0.6  0.66  0.72
+Feldt     0.59  0.65  0.70
+Duhachek  0.60  0.65  0.71
 
  Reliability if an item is dropped:
                                  raw_alpha std.alpha G6(smc) average_r S/N
-f6_habitualisiert_awareness           0.57      0.57    0.51      0.30 1.3
+f6_habitualisiert_awareness           0.56      0.55    0.49      0.29 1.2
 f6_habitualisiert_controlability      0.53      0.53    0.45      0.27 1.1
-f6_habitualisiert_intentionality      0.65      0.65    0.57      0.38 1.9
-f6_habitualisiert_attention           0.61      0.61    0.51      0.34 1.6
+f6_habitualisiert_intentionality      0.64      0.64    0.55      0.37 1.7
+f6_habitualisiert_attention           0.60      0.60    0.51      0.34 1.5
                                  alpha se  var.r med.r
-f6_habitualisiert_awareness         0.040 0.0346  0.28
-f6_habitualisiert_controlability    0.045 0.0179  0.30
-f6_habitualisiert_intentionality    0.033 0.0112  0.35
-f6_habitualisiert_attention         0.037 0.0034  0.35
+f6_habitualisiert_awareness         0.038 0.0304  0.25
+f6_habitualisiert_controlability    0.041 0.0177  0.27
+f6_habitualisiert_intentionality    0.032 0.0110  0.35
+f6_habitualisiert_attention         0.035 0.0059  0.35
 
  Item statistics 
                                    n raw.r std.r r.cor r.drop mean  sd
-f6_habitualisiert_awareness      334  0.73  0.73  0.58   0.47  4.3 1.9
-f6_habitualisiert_controlability 334  0.77  0.76  0.65   0.53  3.9 2.0
-f6_habitualisiert_intentionality 334  0.62  0.64  0.45   0.35  5.3 1.7
-f6_habitualisiert_attention      334  0.70  0.69  0.54   0.42  3.2 2.0
+f6_habitualisiert_awareness      398  0.72  0.73  0.58   0.47  4.3 1.9
+f6_habitualisiert_controlability 398  0.76  0.75  0.63   0.51  4.0 2.0
+f6_habitualisiert_intentionality 398  0.62  0.64  0.45   0.35  5.3 1.7
+f6_habitualisiert_attention      398  0.69  0.68  0.52   0.41  3.2 1.9
 
 Non missing response frequency for each item
                                     1    2    3    4    5    6    7 miss
-f6_habitualisiert_awareness      0.14 0.09 0.09 0.15 0.19 0.23 0.11    0
-f6_habitualisiert_controlability 0.16 0.13 0.14 0.13 0.18 0.13 0.12    0
-f6_habitualisiert_intentionality 0.07 0.04 0.03 0.13 0.12 0.34 0.28    0
-f6_habitualisiert_attention      0.30 0.14 0.12 0.14 0.14 0.12 0.05    0</code></pre>
+f6_habitualisiert_awareness      0.13 0.09 0.09 0.15 0.19 0.24 0.11    0
+f6_habitualisiert_controlability 0.15 0.12 0.13 0.14 0.18 0.16 0.13    0
+f6_habitualisiert_intentionality 0.07 0.05 0.03 0.13 0.15 0.32 0.26    0
+f6_habitualisiert_attention      0.29 0.15 0.12 0.15 0.14 0.11 0.05    0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>cronbach_beduerfnis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -498,38 +498,38 @@ Reliability analysis
 Call: psych::alpha(x = select(merged_dataset, starts_with("f7_beduerfnis")))
 
   raw_alpha std.alpha G6(smc) average_r  S/N   ase mean sd median_r
-      0.41       0.4    0.41      0.14 0.66 0.051    3  1     0.11
+      0.45      0.44    0.44      0.16 0.78 0.043    3  1     0.12
 
     95% confidence boundaries 
          lower alpha upper
-Feldt     0.30  0.41  0.51
-Duhachek  0.31  0.41  0.51
+Feldt     0.36  0.45  0.53
+Duhachek  0.37  0.45  0.54
 
  Reliability if an item is dropped:
                              raw_alpha std.alpha G6(smc) average_r  S/N
-f7_beduerfnis_information         0.16      0.17    0.20     0.063 0.20
-f7_beduerfnis_sozial              0.11      0.11    0.12     0.040 0.13
-f7_beduerfnis_selbstausdruck      0.30      0.27    0.29     0.111 0.37
-f7_beduerfnis_unterhaltung        0.62      0.62    0.53     0.349 1.61
-                             alpha se  var.r  med.r
-f7_beduerfnis_information       0.078 0.0736 -0.083
-f7_beduerfnis_sozial            0.083 0.0319 -0.016
-f7_beduerfnis_selbstausdruck    0.065 0.0783 -0.016
-f7_beduerfnis_unterhaltung      0.035 0.0097  0.376
+f7_beduerfnis_information         0.24      0.24    0.26     0.096 0.32
+f7_beduerfnis_sozial              0.14      0.14    0.14     0.053 0.17
+f7_beduerfnis_selbstausdruck      0.33      0.30    0.31     0.124 0.42
+f7_beduerfnis_unterhaltung        0.64      0.64    0.56     0.377 1.81
+                             alpha se var.r  med.r
+f7_beduerfnis_information       0.064 0.076 -0.052
+f7_beduerfnis_sozial            0.073 0.034 -0.031
+f7_beduerfnis_selbstausdruck    0.056 0.082 -0.031
+f7_beduerfnis_unterhaltung      0.030 0.010  0.414
 
  Item statistics 
-                               n raw.r std.r r.cor r.drop mean  sd
-f7_beduerfnis_information    334  0.72  0.69  0.56  0.373  2.6 1.8
-f7_beduerfnis_sozial         334  0.76  0.72  0.65  0.397  2.7 2.0
-f7_beduerfnis_selbstausdruck 334  0.57  0.63  0.44  0.286  1.7 1.4
-f7_beduerfnis_unterhaltung   334  0.32  0.33 -0.12 -0.085  4.9 1.7
+                               n raw.r std.r  r.cor r.drop mean  sd
+f7_beduerfnis_information    398  0.72  0.69  0.552  0.382  2.7 1.8
+f7_beduerfnis_sozial         398  0.78  0.74  0.685  0.447  2.8 2.0
+f7_beduerfnis_selbstausdruck 398  0.61  0.66  0.483  0.332  1.7 1.4
+f7_beduerfnis_unterhaltung   398  0.32  0.35 -0.092 -0.065  4.9 1.6
 
 Non missing response frequency for each item
                                 1    2    3    4    5    6    7 miss
-f7_beduerfnis_information    0.47 0.11 0.05 0.14 0.16 0.05 0.01    0
-f7_beduerfnis_sozial         0.46 0.11 0.07 0.10 0.13 0.09 0.03    0
-f7_beduerfnis_selbstausdruck 0.71 0.13 0.05 0.06 0.02 0.03 0.01    0
-f7_beduerfnis_unterhaltung   0.06 0.05 0.06 0.16 0.25 0.26 0.16    0</code></pre>
+f7_beduerfnis_information    0.43 0.11 0.08 0.15 0.16 0.05 0.02    0
+f7_beduerfnis_sozial         0.43 0.12 0.08 0.12 0.13 0.09 0.03    0
+f7_beduerfnis_selbstausdruck 0.70 0.12 0.05 0.07 0.03 0.03 0.01    0
+f7_beduerfnis_unterhaltung   0.05 0.05 0.06 0.17 0.26 0.25 0.16    0</code></pre>
 </div>
 </div>
 <p>Entferne f6_unterhaltung aus dem Index um interne Konsistenz zu erhöhen:</p>
@@ -572,35 +572,112 @@ Reliability analysis
 Call: psych::alpha(x = select(merged_dataset, all_of(c("f7_beduerfnis_information", 
     "f7_beduerfnis_sozial", "f7_beduerfnis_selbstausdruck"))))
 
-  raw_alpha std.alpha G6(smc) average_r S/N   ase mean  sd median_r
-      0.62      0.62    0.53      0.35 1.6 0.035  2.3 1.3     0.38
+  raw_alpha std.alpha G6(smc) average_r S/N  ase mean  sd median_r
+      0.64      0.64    0.56      0.38 1.8 0.03  2.4 1.3     0.41
 
     95% confidence boundaries 
          lower alpha upper
-Feldt     0.54  0.62  0.68
-Duhachek  0.55  0.62  0.68
+Feldt     0.58  0.64   0.7
+Duhachek  0.59  0.64   0.7
 
  Reliability if an item is dropped:
                              raw_alpha std.alpha G6(smc) average_r  S/N
-f7_beduerfnis_information         0.52      0.55    0.38      0.38 1.21
-f7_beduerfnis_sozial              0.37      0.39    0.24      0.24 0.63
-f7_beduerfnis_selbstausdruck      0.60      0.60    0.43      0.43 1.52
+f7_beduerfnis_information         0.56      0.59    0.41      0.41 1.41
+f7_beduerfnis_sozial              0.40      0.42    0.26      0.26 0.72
+f7_beduerfnis_selbstausdruck      0.62      0.62    0.45      0.45 1.66
                              alpha se var.r med.r
-f7_beduerfnis_information       0.049    NA  0.38
-f7_beduerfnis_sozial            0.065    NA  0.24
-f7_beduerfnis_selbstausdruck    0.043    NA  0.43
+f7_beduerfnis_information       0.041    NA  0.41
+f7_beduerfnis_sozial            0.057    NA  0.26
+f7_beduerfnis_selbstausdruck    0.038    NA  0.45
 
  Item statistics 
                                n raw.r std.r r.cor r.drop mean  sd
-f7_beduerfnis_information    334  0.77  0.74  0.53   0.42  2.6 1.8
-f7_beduerfnis_sozial         334  0.83  0.80  0.65   0.51  2.7 2.0
-f7_beduerfnis_selbstausdruck 334  0.65  0.72  0.47   0.37  1.7 1.4
+f7_beduerfnis_information    398  0.77  0.75  0.54   0.44  2.7 1.8
+f7_beduerfnis_sozial         398  0.84  0.81  0.68   0.55  2.8 2.0
+f7_beduerfnis_selbstausdruck 398  0.67  0.73  0.50   0.40  1.7 1.4
 
 Non missing response frequency for each item
                                 1    2    3    4    5    6    7 miss
-f7_beduerfnis_information    0.47 0.11 0.05 0.14 0.16 0.05 0.01    0
-f7_beduerfnis_sozial         0.46 0.11 0.07 0.10 0.13 0.09 0.03    0
-f7_beduerfnis_selbstausdruck 0.71 0.13 0.05 0.06 0.02 0.03 0.01    0</code></pre>
+f7_beduerfnis_information    0.43 0.11 0.08 0.15 0.16 0.05 0.02    0
+f7_beduerfnis_sozial         0.43 0.12 0.08 0.12 0.13 0.09 0.03    0
+f7_beduerfnis_selbstausdruck 0.70 0.12 0.05 0.07 0.03 0.03 0.01    0</code></pre>
+</div>
+</div>
+<p>Berechne McDonald’s Omega:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>omega_habit <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">omega</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    merged_dataset,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">starts_with</span>(</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"f6_habit"</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">nfactors =</span> <span class="dv">1</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required namespace: GPArotation</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Omega_h for 1 factor is not meaningful, just omega_t</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in schmid(m, nfactors, fm, digits, rotate = rotate, n.obs = n.obs, :
+Omega_h and Omega_asymptotic are not meaningful with one factor</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in cov2cor(t(w) %*% r %*% w): diag(V) had non-positive or NA entries;
+the non-finite result may be dubious</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>omega_beduerfnis <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">omega</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    merged_dataset,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">starts_with</span>(</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"f7_beduerfnis"</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">nfactors =</span> <span class="dv">1</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Omega_h for 1 factor is not meaningful, just omega_t</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in schmid(m, nfactors, fm, digits, rotate = rotate, n.obs = n.obs, :
+Omega_h and Omega_asymptotic are not meaningful with one factor</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>omega_habit<span class="sc">$</span>omega.tot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.655642</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>omega_beduerfnis<span class="sc">$</span>omega.tot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5802937</code></pre>
+</div>
+</div>
+<p>Berechne Omega zusätzlich für bedürfnisorientierte Nutzung ohne Unterhaltung:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>omega_beduerfnis_reduziert <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">omega</span>(</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    merged_dataset,</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">all_of</span>(</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"f7_beduerfnis_information"</span>,</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"f7_beduerfnis_sozial"</span>,</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"f7_beduerfnis_selbstausdruck"</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">nfactors =</span> <span class="dv">1</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Omega_h for 1 factor is not meaningful, just omega_t</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in schmid(m, nfactors, fm, digits, rotate = rotate, n.obs = n.obs, :
+Omega_h and Omega_asymptotic are not meaningful with one factor</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>omega_beduerfnis_reduziert<span class="sc">$</span>omega.tot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6655736</code></pre>
 </div>
 </div>
 </section>
@@ -610,40 +687,76 @@ f7_beduerfnis_selbstausdruck 0.71 0.13 0.05 0.06 0.02 0.03 0.01    0</code></pre
 <section id="sozio" class="level3">
 <h3 class="anchored" data-anchor-id="sozio">Sozio</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>merged_socio <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(personalParticipantCode, </span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>         s1_alter, </span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>         s2_geschlecht, </span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>         s3_bildung</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>         ) <span class="sc">%&gt;%</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(personalParticipantCode, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">describe</span>(merged_socio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>merged_socio <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(personalParticipantCode, </span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>         s1_alter, </span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>         s2_geschlecht, </span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>         s3_bildung</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>         ) <span class="sc">%&gt;%</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(personalParticipantCode, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">describe</span>(merged_socio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                         vars  n  mean    sd median trimmed   mad min max range
-personalParticipantCode*    1 41 21.00 11.98     21   21.00 14.83   1  41    40
-s1_alter                    2 41 27.12  8.54     25   25.61  4.45  18  58    40
-s2_geschlecht*              3 39  1.74  0.44      2    1.79  0.00   1   2     1
-s3_bildung*                 4 40  5.10  1.10      6    5.25  0.00   3   6     3
+personalParticipantCode*    1 42 21.50 12.27   21.5   21.50 15.57   1  42    41
+s1_alter                    2 42 27.05  8.45   24.5   25.56  3.71  18  58    40
+s2_geschlecht*              3 40  1.75  0.44    2.0    1.81  0.00   1   2     1
+s3_bildung*                 4 41  5.12  1.10    6.0    5.27  0.00   3   6     3
                           skew kurtosis   se
-personalParticipantCode*  0.00    -1.29 1.87
-s1_alter                  2.23     5.20 1.33
-s2_geschlecht*           -1.07    -0.87 0.07
-s3_bildung*              -0.64    -1.21 0.17</code></pre>
+personalParticipantCode*  0.00    -1.29 1.89
+s1_alter                  2.27     5.43 1.30
+s2_geschlecht*           -1.11    -0.78 0.07
+s3_bildung*              -0.67    -1.16 0.17</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Dichteverteilung für Alter</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(merged_socio, <span class="fu">aes</span>(<span class="at">x =</span> s1_alter)) <span class="sc">+</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#relative Häufigkeit Geschlecht</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>merged_socio <span class="sc">%&gt;%</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(s2_geschlecht) <span class="sc">%&gt;%</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">percent =</span> proportion <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  s2_geschlecht     n proportion percent
+  &lt;fct&gt;         &lt;int&gt;      &lt;dbl&gt;   &lt;dbl&gt;
+1 Männlich         10     0.238    23.8 
+2 Weiblich         30     0.714    71.4 
+3 &lt;NA&gt;              2     0.0476    4.76</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co">#relative Häufigkeit Bildung</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>merged_socio <span class="sc">%&gt;%</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(s3_bildung) <span class="sc">%&gt;%</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">percent =</span> proportion <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 4
+  s3_bildung                                                n proportion percent
+  &lt;fct&gt;                                                 &lt;int&gt;      &lt;dbl&gt;   &lt;dbl&gt;
+1 Realschule, also Mittlere Reife oder ein gleichwerti…     4     0.0952    9.52
+2 Hochschulreife, also Fachabitur oder Abitur              10     0.238    23.8 
+3 Abgeschlossene Berufsausbildung                           4     0.0952    9.52
+4 Abgeschlossenes Hochschulstudium, also Bachelor, Mas…    23     0.548    54.8 
+5 &lt;NA&gt;                                                      1     0.0238    2.38</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Dichteverteilung für Alter</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(merged_socio, <span class="fu">aes</span>(<span class="at">x =</span> s1_alter)) <span class="sc">+</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Alter in Jahren"</span>) <span class="sc">+</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Dichte (normalisiert)"</span>) <span class="sc">+</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Auswertung_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Auswertung_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"Verteilung_Alter.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Saving 7 x 5 in image</code></pre>
 </div>
 </div>
 </section>
@@ -652,26 +765,26 @@ s3_bildung*              -0.64    -1.21 0.17</code></pre>
 <section id="h1" class="level4">
 <h4 class="anchored" data-anchor-id="h1">H1​</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#erstelle variable lag</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>merged_dataset <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(personalParticipantCode, reihenfolge_id) <span class="sc">%&gt;%</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(personalParticipantCode) <span class="sc">%&gt;%</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">habit_lag =</span> <span class="fu">if_else</span>(</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>      reihenfolge_id <span class="sc">-</span> <span class="fu">lag</span>(reihenfolge_id) <span class="sc">==</span> <span class="dv">1</span>,</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">lag</span>(index_habit),</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>model_h1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#erstelle variable lag</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>merged_dataset <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(personalParticipantCode, reihenfolge_id) <span class="sc">%&gt;%</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(personalParticipantCode) <span class="sc">%&gt;%</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">habit_lag =</span> <span class="fu">if_else</span>(</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>      reihenfolge_id <span class="sc">-</span> <span class="fu">lag</span>(reihenfolge_id) <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">lag</span>(index_habit),</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>model_h1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -679,53 +792,53 @@ Formula:
 index_habit ~ habit_lag + index_beduerfnis + (1 | personalParticipantCode)
    Data: merged_dataset
 
-REML criterion at convergence: 559.6
+REML criterion at convergence: 670.9
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--2.9466 -0.5880  0.0048  0.5350  2.5845 
+     Min       1Q   Median       3Q      Max 
+-2.90571 -0.63160  0.05012  0.60799  2.56504 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.7523   0.8673  
- Residual                            1.0200   1.0100  
-Number of obs: 178, groups:  personalParticipantCode, 33
+ personalParticipantCode (Intercept) 0.6592   0.8119  
+ Residual                            1.0440   1.0218  
+Number of obs: 214, groups:  personalParticipantCode, 36
 
 Fixed effects:
                   Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        4.07667    0.39887 135.96719  10.221  &lt; 2e-16 ***
-habit_lag          0.14742    0.07142 168.81157   2.064 0.040530 *  
-index_beduerfnis  -0.35220    0.09608 122.55786  -3.666 0.000366 ***
+(Intercept)        4.01107    0.37809 161.11044  10.609  &lt; 2e-16 ***
+habit_lag          0.15172    0.06758 207.86800   2.245 0.025824 *  
+index_beduerfnis  -0.28828    0.08473 147.61547  -3.402 0.000861 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) hbt_lg
-habit_lag   -0.709       
-indx_bdrfns -0.495 -0.065</code></pre>
+habit_lag   -0.741       
+indx_bdrfns -0.498 -0.024</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.501
-     Marginal R2: 0.133</code></pre>
+  Conditional R2: 0.451
+     Marginal R2: 0.104</code></pre>
 </div>
 </div>
-<p><strong>Kurzinterpretation:</strong> Für H1 erwarten wir <span class="math inline">\(\beta\)</span> <code>habit_lag</code> &gt; 0 und p &lt; .05. Das ist erfüllt, daher können wir H1 annehmen.</p>
+<p><strong>Kurzinterpretation:</strong> Für H1 erwarten wir <span class="math inline">\(\beta\)</span> <code>habit_lag</code> &gt; 0 und p &lt; .05. Das ist erfüllt. Gleichzeitig ist aber <span class="math inline">\(\beta\)</span> <code>index_beduerfnis</code> &lt; 0 und p &lt; .05. Da wir in H1 davon ausgehen, dass der Prädiktor unabhängig von Bedürfnissen ist, können wir H1 nicht annehmen, obwohl das <span class="math inline">\(\beta\)</span> in die richtige richtung geht und signifikant ist.</p>
 </section>
 <section id="h2a-h3a" class="level4">
 <h4 class="anchored" data-anchor-id="h2a-h3a">H2a &amp; H3a</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>model_valence <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>model_valence <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -733,53 +846,53 @@ Formula:
 f4_valenz ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: merged_dataset
 
-REML criterion at convergence: 945
+REML criterion at convergence: 1111.5
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--3.2491 -0.5126 -0.0118  0.5383  2.7635 
+-3.2272 -0.5397  0.0285  0.5193  2.8453 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.2335   0.4832  
- Residual                            0.8473   0.9205  
-Number of obs: 334, groups:  personalParticipantCode, 41
+ personalParticipantCode (Intercept) 0.2755   0.5249  
+ Residual                            0.8112   0.9007  
+Number of obs: 398, groups:  personalParticipantCode, 42
 
 Fixed effects:
                   Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        5.66745    0.26717 183.76675  21.213  &lt; 2e-16 ***
-index_beduerfnis  -0.02639    0.05687 184.01557  -0.464    0.643    
-index_habit       -0.28018    0.04511 313.67155  -6.211 1.67e-09 ***
+(Intercept)        5.66301    0.24941 223.49014  22.706  &lt; 2e-16 ***
+index_beduerfnis  -0.01787    0.05149 265.01947  -0.347    0.729    
+index_habit       -0.28131    0.04149 380.34966  -6.780  4.6e-11 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.634       
-index_habit -0.799  0.200</code></pre>
+indx_bdrfns -0.633       
+index_habit -0.793  0.216</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.306
-     Marginal R2: 0.114</code></pre>
+  Conditional R2: 0.337
+     Marginal R2: 0.112</code></pre>
 </div>
 </div>
-<p><strong>Kurzinterpretation:</strong> Für H2a erwarten wir <span class="math inline">\(\beta\)</span> <code>index_beduerfnis</code> &gt; 0. Das ist erfüllt, aber nicht statistisch signifikant. Für H3a erwarten wir <span class="math inline">\(\beta\)</span> <code>index_habit</code> &lt; 0. Das ist erfüllt und auch signifikant.</p>
+<p><strong>Kurzinterpretation:</strong> Für H2a erwarten wir <span class="math inline">\(\beta\)</span> <code>index_beduerfnis</code> &gt; 0. Das ist nicht erfüllt und nicht statistisch signifikant. Für H3a erwarten wir <span class="math inline">\(\beta\)</span> <code>index_habit</code> &lt; 0. Das ist erfüllt und auch signifikant.</p>
 </section>
 <section id="h2b-h3b" class="level4">
 <h4 class="anchored" data-anchor-id="h2b-h3b">H2b &amp; H3b</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>model_arousal <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>model_arousal <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> merged_dataset</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -787,38 +900,38 @@ Formula:
 f5_arousal ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: merged_dataset
 
-REML criterion at convergence: 1099.5
+REML criterion at convergence: 1299.2
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--2.79371 -0.62538  0.04022  0.59612  2.66264 
+-2.85666 -0.59363  0.00636  0.61606  2.69491 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.5439   0.7375  
- Residual                            1.3076   1.1435  
-Number of obs: 334, groups:  personalParticipantCode, 41
+ personalParticipantCode (Intercept) 0.6418   0.8011  
+ Residual                            1.2650   1.1247  
+Number of obs: 398, groups:  personalParticipantCode, 42
 
 Fixed effects:
                   Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        4.33868    0.35123 203.40959  12.353  &lt; 2e-16 ***
-index_beduerfnis   0.12293    0.07449 234.92637   1.650      0.1    
-index_habit       -0.26787    0.05744 326.29530  -4.663 4.54e-06 ***
+(Intercept)        4.32375    0.32917 238.53602  13.135  &lt; 2e-16 ***
+index_beduerfnis   0.09454    0.06714 322.70476   1.408     0.16    
+index_habit       -0.23195    0.05297 392.27636  -4.379 1.53e-05 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.640       
-index_habit -0.786  0.218</code></pre>
+indx_bdrfns -0.634       
+index_habit -0.778  0.235</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.353
-     Marginal R2: 0.083</code></pre>
+  Conditional R2: 0.375
+     Marginal R2: 0.058</code></pre>
 </div>
 </div>
 <p><strong>Kurzinterpretation:</strong> Für H2b erwarten wir <span class="math inline">\(\beta\)</span> <code>index_beduerfnis</code> &gt; 0. Das ist erfüllt, aber nicht statistisch signifikant. Für H3b erwarten wir <span class="math inline">\(\beta\)</span> <code>index_habit</code> &lt; 0. Das ist erfüllt und auch signifikant.</p>
@@ -829,17 +942,17 @@ index_habit -0.786  0.218</code></pre>
 <section id="instagram" class="level4">
 <h4 class="anchored" data-anchor-id="instagram">Instagram</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>dataset_instagram <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'Instagram (sog. "Reels")'</span>)</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>model_h1_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>dataset_instagram <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'Instagram (sog. "Reels")'</span>)</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>model_h1_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -847,49 +960,49 @@ Formula:
 index_habit ~ habit_lag + index_beduerfnis + (1 | personalParticipantCode)
    Data: dataset_instagram
 
-REML criterion at convergence: 370.1
+REML criterion at convergence: 471
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--2.83054 -0.53030  0.00792  0.56471  2.16575 
+-2.86640 -0.60293  0.04707  0.66787  2.23455 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.5903   0.7683  
- Residual                            0.9942   0.9971  
-Number of obs: 119, groups:  personalParticipantCode, 26
+ personalParticipantCode (Intercept) 0.5804   0.7619  
+ Residual                            0.9807   0.9903  
+Number of obs: 153, groups:  personalParticipantCode, 29
 
 Fixed effects:
                   Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        4.78109    0.50933 105.44650   9.387 1.41e-15 ***
-habit_lag          0.01602    0.08778 113.71939   0.183  0.85550    
-index_beduerfnis  -0.36867    0.10551  79.60707  -3.494  0.00078 ***
+(Intercept)        4.63559    0.46984 136.73148   9.866  &lt; 2e-16 ***
+habit_lag          0.03331    0.07993 147.74250   0.417  0.67747    
+index_beduerfnis  -0.29974    0.09221 112.30672  -3.251  0.00152 ** 
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) hbt_lg
-habit_lag   -0.754       
-indx_bdrfns -0.542  0.004</code></pre>
+habit_lag   -0.774       
+indx_bdrfns -0.548  0.048</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.466
-     Marginal R2: 0.148</code></pre>
+  Conditional R2: 0.438
+     Marginal R2: 0.105</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>model_valence_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>model_valence_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -897,49 +1010,49 @@ Formula:
 f4_valenz ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_instagram
 
-REML criterion at convergence: 617.4
+REML criterion at convergence: 753.1
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--3.2417 -0.5640  0.0386  0.5773  2.1418 
+-3.2562 -0.5431  0.0502  0.5657  2.6057 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.2411   0.4910  
- Residual                            0.8437   0.9185  
-Number of obs: 217, groups:  personalParticipantCode, 34
+ personalParticipantCode (Intercept) 0.3262   0.5711  
+ Residual                            0.7836   0.8852  
+Number of obs: 270, groups:  personalParticipantCode, 35
 
 Fixed effects:
-                  Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        5.55891    0.35960 113.66333  15.459  &lt; 2e-16 ***
-index_beduerfnis  -0.01950    0.06990 100.98168  -0.279    0.781    
-index_habit       -0.27104    0.05812 199.67882  -4.663 5.69e-06 ***
+                   Estimate Std. Error         df t value Pr(&gt;|t|)    
+(Intercept)       5.446e+00  3.309e-01  1.693e+02  16.457  &lt; 2e-16 ***
+index_beduerfnis -9.365e-05  6.230e-02  1.940e+02  -0.002    0.999    
+index_habit      -2.591e-01  5.236e-02  2.609e+02  -4.948 1.35e-06 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.692       
-index_habit -0.804  0.253</code></pre>
+indx_bdrfns -0.687       
+index_habit -0.796  0.269</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.302
-     Marginal R2: 0.102</code></pre>
+  Conditional R2: 0.358
+     Marginal R2: 0.091</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>model_arousal_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>model_arousal_instagram <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_instagram</span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -947,55 +1060,55 @@ Formula:
 f5_arousal ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_instagram
 
-REML criterion at convergence: 735
+REML criterion at convergence: 902.6
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--2.69259 -0.61735  0.04136  0.60174  2.52604 
+-2.76585 -0.61976  0.00176  0.63028  2.49309 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.5487   0.7407  
- Residual                            1.4231   1.1929  
-Number of obs: 217, groups:  personalParticipantCode, 34
+ personalParticipantCode (Intercept) 0.6753   0.8218  
+ Residual                            1.3497   1.1618  
+Number of obs: 270, groups:  personalParticipantCode, 35
 
 Fixed effects:
                   Estimate Std. Error        df t value Pr(&gt;|t|)    
-(Intercept)        4.53906    0.48548 134.18698   9.350 2.61e-16 ***
-index_beduerfnis   0.09722    0.09454 132.52580   1.028 0.305672    
-index_habit       -0.28034    0.07697 209.48470  -3.642 0.000341 ***
+(Intercept)        4.33440    0.44419 184.81122   9.758  &lt; 2e-16 ***
+index_beduerfnis   0.09695    0.08333 218.71260   1.163  0.24593    
+index_habit       -0.21971    0.06944 265.11850  -3.164  0.00174 ** 
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.696       
-index_habit -0.796  0.261</code></pre>
+indx_bdrfns -0.687       
+index_habit -0.790  0.274</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_instagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.336
-     Marginal R2: 0.079</code></pre>
+  Conditional R2: 0.368
+     Marginal R2: 0.051</code></pre>
 </div>
 </div>
 </section>
 <section id="youtube" class="level4">
 <h4 class="anchored" data-anchor-id="youtube">YouTube</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>dataset_youtube <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'YouTube (sog. "Shorts")'</span>)</span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>model_h1_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>dataset_youtube <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'YouTube (sog. "Shorts")'</span>)</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>model_h1_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
+<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1028,8 +1141,8 @@ Correlation of Fixed Effects:
 habit_lag   -0.725       
 indx_bdrfns -0.379 -0.191</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
@@ -1038,14 +1151,14 @@ indx_bdrfns -0.379 -0.191</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>model_valence_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>model_valence_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1053,49 +1166,49 @@ Formula:
 f4_valenz ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_youtube
 
-REML criterion at convergence: 124.5
+REML criterion at convergence: 128.6
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--1.8753 -0.6347 -0.1810  0.4911  2.1663 
+-1.8106 -0.6516 -0.1031  0.4644  2.1174 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.1412   0.3758  
- Residual                            0.7655   0.8750  
-Number of obs: 45, groups:  personalParticipantCode, 11
+ personalParticipantCode (Intercept) 0.1465   0.3827  
+ Residual                            0.7894   0.8885  
+Number of obs: 46, groups:  personalParticipantCode, 11
 
 Fixed effects:
-                 Estimate Std. Error       df t value Pr(&gt;|t|)    
-(Intercept)       6.52898    0.71496 23.06274   9.132 4.02e-09 ***
-index_beduerfnis -0.05521    0.15033 31.62719  -0.367  0.71585    
-index_habit      -0.44614    0.12281 30.66590  -3.633  0.00101 ** 
+                 Estimate Std. Error      df t value Pr(&gt;|t|)    
+(Intercept)        6.7962     0.7048 28.6492   9.643 1.69e-10 ***
+index_beduerfnis  -0.1021     0.1496 34.8539  -0.682 0.499479    
+index_habit       -0.4786     0.1229 35.9447  -3.893 0.000412 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.650       
-index_habit -0.878  0.299</code></pre>
+indx_bdrfns -0.633       
+index_habit -0.875  0.274</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.370
-     Marginal R2: 0.253</code></pre>
+  Conditional R2: 0.383
+     Marginal R2: 0.268</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>model_arousal_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>model_arousal_youtube <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_youtube</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1103,55 +1216,55 @@ Formula:
 f5_arousal ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_youtube
 
-REML criterion at convergence: 130.6
+REML criterion at convergence: 140.7
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--1.7428 -0.5778 -0.1499  0.4947  2.0685 
+-1.5676 -0.6188 -0.1489  0.5245  2.2948 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.9089   0.9534  
- Residual                            0.6798   0.8245  
-Number of obs: 45, groups:  personalParticipantCode, 11
+ personalParticipantCode (Intercept) 0.7629   0.8735  
+ Residual                            0.8631   0.9290  
+Number of obs: 46, groups:  personalParticipantCode, 11
 
 Fixed effects:
-                 Estimate Std. Error       df t value Pr(&gt;|t|)    
-(Intercept)       4.24652    0.87204 39.56332   4.870 1.83e-05 ***
-index_beduerfnis  0.01035    0.16882 41.22677   0.061    0.951    
-index_habit      -0.23770    0.14152 41.99925  -1.680    0.100    
+                 Estimate Std. Error      df t value Pr(&gt;|t|)    
+(Intercept)        5.2545     0.8741 40.9401   6.011 4.19e-07 ***
+index_beduerfnis  -0.1392     0.1776 42.7783  -0.784   0.4374    
+index_habit       -0.3853     0.1463 42.9845  -2.633   0.0117 *  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.668       
-index_habit -0.853  0.387</code></pre>
+indx_bdrfns -0.641       
+index_habit -0.850  0.320</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_youtube)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.595
-     Marginal R2: 0.055</code></pre>
+  Conditional R2: 0.534
+     Marginal R2: 0.121</code></pre>
 </div>
 </div>
 </section>
 <section id="tiktok" class="level4">
 <h4 class="anchored" data-anchor-id="tiktok">TikTok</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>dataset_tiktok <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'TikTok'</span>)</span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>model_h1_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
-<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co">#filtere datensatz</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>dataset_tiktok <span class="ot">&lt;-</span> merged_dataset <span class="sc">%&gt;%</span> </span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(f3_nutzung_plattform <span class="sc">==</span> <span class="st">'TikTok'</span>)</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="co">#rechne Modell für H1</span></span>
+<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>model_h1_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>  index_habit <span class="sc">~</span> habit_lag <span class="sc">+</span> index_beduerfnis <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
+<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_h1_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1159,49 +1272,49 @@ Formula:
 index_habit ~ habit_lag + index_beduerfnis + (1 | personalParticipantCode)
    Data: dataset_tiktok
 
-REML criterion at convergence: 119.8
+REML criterion at convergence: 131.6
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--1.68778 -0.69169 -0.06683  0.70031  1.96556 
+-1.77487 -0.66572 -0.00682  0.72823  1.79553 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.6333   0.7958  
- Residual                            0.9742   0.9870  
-Number of obs: 39, groups:  personalParticipantCode, 8
+ personalParticipantCode (Intercept) 0.413    0.6426  
+ Residual                            1.217    1.1033  
+Number of obs: 41, groups:  personalParticipantCode, 8
 
 Fixed effects:
                  Estimate Std. Error      df t value Pr(&gt;|t|)    
-(Intercept)        1.3718     0.7466 23.5629   1.837 0.078809 .  
-habit_lag          0.5371     0.1256 34.6126   4.275 0.000142 ***
-index_beduerfnis   0.1990     0.3224 22.0991   0.617 0.543376    
+(Intercept)        1.4082     0.7640 21.5014   1.843 0.079125 .  
+habit_lag          0.5607     0.1369 37.7457   4.096 0.000214 ***
+index_beduerfnis   0.2038     0.3277 16.9854   0.622 0.542298    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) hbt_lg
-habit_lag   -0.652       
-indx_bdrfns -0.661  0.092</code></pre>
+habit_lag   -0.708       
+indx_bdrfns -0.649  0.101</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_h1_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.557
-     Marginal R2: 0.269</code></pre>
+  Conditional R2: 0.458
+     Marginal R2: 0.274</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>model_valence_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
-<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2a &amp; h3a</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>model_valence_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>  f4_valenz <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
+<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_valence_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1209,49 +1322,49 @@ Formula:
 f4_valenz ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_tiktok
 
-REML criterion at convergence: 208
+REML criterion at convergence: 235.6
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--2.89640 -0.45124  0.00343  0.32647  2.91819 
+-2.88475 -0.50224  0.00534  0.32203  2.83106 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 0.6901   0.8307  
- Residual                            0.7792   0.8827  
-Number of obs: 72, groups:  personalParticipantCode, 12
+ personalParticipantCode (Intercept) 0.6042   0.7773  
+ Residual                            0.7891   0.8883  
+Number of obs: 82, groups:  personalParticipantCode, 12
 
 Fixed effects:
                  Estimate Std. Error       df t value Pr(&gt;|t|)    
-(Intercept)       5.30132    0.51104 38.80465  10.374 9.52e-13 ***
-index_beduerfnis -0.08637    0.17712 54.51514  -0.488    0.628    
-index_habit      -0.11867    0.08726 67.75289  -1.360    0.178    
+(Intercept)       5.42793    0.48658 39.67557  11.155  8.4e-14 ***
+index_beduerfnis -0.06414    0.17314 56.85139  -0.370   0.7124    
+index_habit      -0.15094    0.08252 78.14230  -1.829   0.0712 .  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.560       
-index_habit -0.593 -0.057</code></pre>
+indx_bdrfns -0.583       
+index_habit -0.601 -0.028</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_valence_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.483
-     Marginal R2: 0.024</code></pre>
+  Conditional R2: 0.454
+     Marginal R2: 0.035</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>model_arousal_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
-<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
-<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co">#h2b &amp; h3b</span></span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>model_arousal_tiktok <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>  f5_arousal <span class="sc">~</span> index_beduerfnis <span class="sc">+</span> index_habit <span class="sc">+</span></span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">|</span> personalParticipantCode),</span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dataset_tiktok</span>
+<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_arousal_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
@@ -1259,38 +1372,38 @@ Formula:
 f5_arousal ~ index_beduerfnis + index_habit + (1 | personalParticipantCode)
    Data: dataset_tiktok
 
-REML criterion at convergence: 233.8
+REML criterion at convergence: 261.8
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--2.4037 -0.5490  0.0892  0.5416  2.6914 
+     Min       1Q   Median       3Q      Max 
+-2.46478 -0.53551  0.05758  0.54549  2.74000 
 
 Random effects:
  Groups                  Name        Variance Std.Dev.
- personalParticipantCode (Intercept) 1.229    1.109   
- Residual                            1.103    1.050   
-Number of obs: 72, groups:  personalParticipantCode, 12
+ personalParticipantCode (Intercept) 1.165    1.079   
+ Residual                            1.059    1.029   
+Number of obs: 82, groups:  personalParticipantCode, 12
 
 Fixed effects:
                  Estimate Std. Error       df t value Pr(&gt;|t|)    
-(Intercept)       4.34918    0.63427 40.89660   6.857 2.66e-08 ***
-index_beduerfnis -0.07089    0.21685 60.12399  -0.327   0.7449    
-index_habit      -0.20817    0.10471 67.16943  -1.988   0.0509 .  
+(Intercept)       4.41517    0.60320 40.94169   7.320  5.9e-09 ***
+index_beduerfnis -0.08702    0.20988 66.17122  -0.415   0.6798    
+index_habit      -0.20517    0.09678 76.98693  -2.120   0.0372 *  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) indx_b
-indx_bdrfns -0.556       
-index_habit -0.571 -0.059</code></pre>
+indx_bdrfns -0.577       
+index_habit -0.565 -0.032</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="co">#R-Quadrat</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model_arousal_tiktok)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
 
-  Conditional R2: 0.546
-     Marginal R2: 0.040</code></pre>
+  Conditional R2: 0.543
+     Marginal R2: 0.041</code></pre>
 </div>
 </div>
 </section>
