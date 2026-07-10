@@ -483,8 +483,7 @@ ggsave("Verteilung_Alter.png")
 
 ```
 
-```{r}
-
+```         
 ```
 
 ### Modelle
@@ -817,7 +816,7 @@ check_collinearity(model_arousal)
 isSingular(model_arousal)
 ```
 
-### Modelle auf Plattformebene
+### Explorativ: Modelle auf Plattformebene
 
 #### Instagram
 
@@ -1654,4 +1653,311 @@ check_collinearity(model_arousal_tiktok)
 
 #Singulärer Fit
 isSingular(model_arousal_tiktok)
+```
+
+### Explorativ: Modelle nur mit "Unterhaltung"
+
+```         
+```
+
+```{r}
+#rechne Modell für H1
+model_h1_unterhaltung <- lmer(
+  index_habit ~ habit_lag + f7_beduerfnis_unterhaltung + (1 | personalParticipantCode),
+  data = merged_dataset
+)
+
+summary(model_h1_unterhaltung)
+
+#R-Quadrat
+r2(model_h1_unterhaltung)
+```
+
+```{r}
+#Voraussetzungen prüfen
+
+#Linearität prüfen: Residuen vs. angepasste Werte
+df_resid_fitted <- data.frame(
+  Werte    = fitted(model_h1_unterhaltung),
+  Residuen = resid(model_h1_unterhaltung)
+)
+
+p_resid_fitted <- ggplot(df_resid_fitted, aes(x = Werte, y = Residuen)) +
+  geom_point(alpha = 0.6, color = "black", shape = 1) +
+  geom_hline(yintercept = 0, color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Angepasste Werte",
+    y = "Residuen"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_resid_fitted)
+
+
+#Abbildung 1: Residuen vs. angepasste Werte
+ggsave(
+  filename = "Residuals_vs_Fitted_h1_unterhaltung.png",
+  plot = p_resid_fitted,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Residuenverteilung prüfen: Q-Q Plot der Residuen
+df_qq_resid <- data.frame(Residuen = resid(model_h1_unterhaltung))
+
+p_qq_resid <- ggplot(df_qq_resid, aes(sample = Residuen)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_resid)
+
+
+#Abbildung 2: Q-Q-Plot der Residuen
+ggsave(
+  filename = "QQ_Residuals_h1_unterhaltung.png",
+  plot = p_qq_resid,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Homoskedastizität pruefen
+check_heteroscedasticity(model_h1_unterhaltung)
+
+#Verteilung der zufälligen Effekte
+df_qq_ranef <- data.frame(
+  ZufaelligeEffekte = ranef(model_h1_unterhaltung)$personalParticipantCode[, 1]
+)
+
+p_qq_ranef <- ggplot(df_qq_ranef, aes(sample = ZufaelligeEffekte)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_ranef)
+
+
+#Abbildung 3: Q-Q-Plot der zufälligen Effekte
+ggsave(
+  filename = "QQ_RandomEffects_h1_unterhaltung.png",
+  plot = p_qq_ranef,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Multikollinearität
+check_collinearity(model_h1_unterhaltung)
+
+#Singulärer Fit
+isSingular(model_h1_unterhaltung)
+```
+
+```{r}
+#h2a & h3a
+model_valence_unterhaltung <- lmer(
+  f4_valenz ~ f7_beduerfnis_unterhaltung + index_habit +
+    (1 | personalParticipantCode),
+  data = merged_dataset
+)
+
+summary(model_valence_unterhaltung)
+
+#R-Quadrat
+r2(model_valence_unterhaltung)
+```
+
+```{r}
+#Voraussetzungen prüfen
+
+#Linearität prüfen: Residuen vs. angepasste Werte
+df_resid_fitted <- data.frame(
+  Werte    = fitted(model_valence_unterhaltung),
+  Residuen = resid(model_valence_unterhaltung)
+)
+
+p_resid_fitted <- ggplot(df_resid_fitted, aes(x = Werte, y = Residuen)) +
+  geom_point(alpha = 0.6, color = "black", shape = 1) +
+  geom_hline(yintercept = 0, color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Angepasste Werte",
+    y = "Residuen"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_resid_fitted)
+
+
+#Abbildung 1: Residuen vs. angepasste Werte
+ggsave(
+  filename = "Residuals_vs_Fitted_valence_unterhaltung.png",
+  plot = p_resid_fitted,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Residuenverteilung prüfen: Q-Q Plot der Residuen
+df_qq_resid <- data.frame(Residuen = resid(model_valence_unterhaltung))
+
+p_qq_resid <- ggplot(df_qq_resid, aes(sample = Residuen)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_resid)
+
+
+#Abbildung 2: Q-Q-Plot der Residuen
+ggsave(
+  filename = "QQ_Residuals_valence_unterhaltung.png",
+  plot = p_qq_resid,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Homoskedastizität pruefen
+check_heteroscedasticity(model_valence_unterhaltung)
+
+#Verteilung der zufälligen Effekte
+df_qq_ranef <- data.frame(
+  ZufaelligeEffekte = ranef(model_valence_unterhaltung)$personalParticipantCode[, 1]
+)
+
+p_qq_ranef <- ggplot(df_qq_ranef, aes(sample = ZufaelligeEffekte)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_ranef)
+
+
+#Abbildung 3: Q-Q-Plot der zufälligen Effekte
+ggsave(
+  filename = "QQ_RandomEffects_valence_unterhaltung.png",
+  plot = p_qq_ranef,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Multikollinearität
+check_collinearity(model_valence_unterhaltung)
+
+#Singulärer Fit
+isSingular(model_valence_unterhaltung)
+```
+
+```{r}
+#h2b & h3b
+model_arousal_unterhaltung <- lmer(
+  f5_arousal ~ f7_beduerfnis_unterhaltung + index_habit +
+    (1 | personalParticipantCode),
+  data = merged_dataset
+)
+
+summary(model_arousal_unterhaltung)
+
+#R-Quadrat
+r2(model_arousal_unterhaltung)
+```
+
+```{r}
+#Voraussetzungen prüfen
+
+#Linearität prüfen: Residuen vs. angepasste Werte
+df_resid_fitted <- data.frame(
+  Werte    = fitted(model_arousal_unterhaltung),
+  Residuen = resid(model_arousal_unterhaltung)
+)
+
+p_resid_fitted <- ggplot(df_resid_fitted, aes(x = Werte, y = Residuen)) +
+  geom_point(alpha = 0.6, color = "black", shape = 1) +
+  geom_hline(yintercept = 0, color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Angepasste Werte",
+    y = "Residuen"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_resid_fitted)
+
+
+#Abbildung 1: Residuen vs. angepasste Werte
+ggsave(
+  filename = "Residuals_vs_Fitted_arousal_unterhaltung.png",
+  plot = p_resid_fitted,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Residuenverteilung prüfen: Q-Q Plot der Residuen
+df_qq_resid <- data.frame(Residuen = resid(model_arousal_unterhaltung))
+
+p_qq_resid <- ggplot(df_qq_resid, aes(sample = Residuen)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_resid)
+
+
+#Abbildung 2: Q-Q-Plot der Residuen
+ggsave(
+  filename = "QQ_Residuals_arousal_unterhaltung.png",
+  plot = p_qq_resid,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Homoskedastizität pruefen
+check_heteroscedasticity(model_arousal_unterhaltung)
+
+#Verteilung der zufälligen Effekte
+df_qq_ranef <- data.frame(
+  ZufaelligeEffekte = ranef(model_arousal_unterhaltung)$personalParticipantCode[, 1]
+)
+
+p_qq_ranef <- ggplot(df_qq_ranef, aes(sample = ZufaelligeEffekte)) +
+  stat_qq(color = "black", shape = 1, alpha = 0.6) +
+  stat_qq_line(color = "black", linewidth = 0.5, linetype = "dashed") +
+  labs(
+    x = "Theoretische Quantile",
+    y = "Stichproben-Quantile"
+  ) +
+  theme_apa(legend.pos = "none") +
+  theme(text = element_text(family = "Times New Roman"))
+
+print(p_qq_ranef)
+
+
+#Abbildung 3: Q-Q-Plot der zufälligen Effekte
+ggsave(
+  filename = "QQ_RandomEffects_arousal_unterhaltung.png",
+  plot = p_qq_ranef,
+  width = 1200 / 300, height = 900 / 300, dpi = 300, units = "in"
+)
+
+#Multikollinearität
+check_collinearity(model_arousal_unterhaltung)
+
+#Singulärer Fit
+isSingular(model_arousal_unterhaltung)
 ```
